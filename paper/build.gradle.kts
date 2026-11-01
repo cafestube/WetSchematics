@@ -19,15 +19,17 @@ dependencies {
     compileOnly("io.papermc.paper:paper-api:1.20.2-R0.1-SNAPSHOT")
 
     compileOnly(project(":"))
-    versions.forEach {
-        implementation(project(":paper:versioned:$it"))
-    }
-    implementation(project(":paper:versioned"))
+    implementation(project(":WetSchematicsPaper:versioned"))
 
 }
 
 tasks.named<ShadowJar>("shadowJar") {
-    dependsOn(versions.map { ":paper:versioned:${it}:build" })
+    dependsOn(versions.map { ":WetSchematicsPaper:versioned:${it}:build" })
+    dependencies {
+        versions.forEach {
+            include(project(":WetSchematicsPaper:versioned:$it"))
+        }
+    }
 }
 
 
@@ -40,6 +42,17 @@ java {
 
 base {
     archivesName.set("WetSchematicsPaper")
+}
+
+configurations {
+    apiElements {
+        outgoing.artifacts.clear()
+        outgoing.artifact(tasks.named("shadowJar"))
+    }
+    runtimeElements {
+        outgoing.artifacts.clear()
+        outgoing.artifact(tasks.named("shadowJar"))
+    }
 }
 
 publishing {

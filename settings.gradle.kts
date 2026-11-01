@@ -10,11 +10,15 @@ buildscript {
     }
 }
 
-include("paper:versioned")
-include("paper:versioned:v1_21_1")
-include("paper:versioned:v1_21_3")
-include("paper:versioned:v1_21_4")
-include("paper:versioned:v1_21_6")
-include("paper:versioned:v26_2")
-include("paper:versioned:v26_3")
-include("paper")
+
+include("WetSchematicsPaper")
+project(":WetSchematicsPaper").projectDir = file("paper")
+
+val versions = listOf("v1_21_1", "v1_21_3", "v1_21_4", "v1_21_6", "v26_2", "v26_3")
+include("WetSchematicsPaper:versioned")
+project(":WetSchematicsPaper:versioned").projectDir = file("paper/versioned")
+
+versions.forEach {
+    include("WetSchematicsPaper:versioned:$it")
+    project(":WetSchematicsPaper:versioned:$it").projectDir = file("paper/versioned/$it")
+}

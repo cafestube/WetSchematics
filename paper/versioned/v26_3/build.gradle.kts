@@ -13,7 +13,7 @@ dependencies {
     testImplementation(platform("org.junit:junit-bom:5.11.0"))
     testImplementation("org.junit.jupiter:junit-jupiter")
 
-    implementation(project(":paper:versioned"))
+    implementation(project(":WetSchematicsPaper:versioned"))
     compileOnly(project(":"))
 
 }
