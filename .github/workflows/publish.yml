@@ -1,0 +1,31 @@
+on:
+  push:
+    branches:
+      - main
+
+name: Publish API
+
+jobs:
+  publish:
+    runs-on: self-hosted
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v7
+
+      - name: Set up JDK
+        uses: actions/setup-java@v5
+        with:
+          java-version: '25'
+          distribution: 'temurin'
+
+      - name: Make gradlew executable
+        run: chmod +x ./gradlew
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Build with Gradle
+        run: ./gradlew publish
+        env:
+          ORG_GRADLE_PROJECT_cafestubeRepositoryUsername: ${{ secrets.REPOSITORY_USER }}
+          ORG_GRADLE_PROJECT_cafestubeRepositoryPassword: ${{ secrets.REPOSITORY_PASSWORD }}
